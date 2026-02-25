@@ -1,0 +1,346 @@
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Library</title>
+    <link rel="stylesheet" href="#" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+
+<body class="bg-light">
+    <main>
+        <section class="heading">
+            <h2 class="text-success text-center my-4">Online Library</h2>
+        </section>
+        <section class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-6 col-md-8 col-sm-12">
+                    <div class="card shadow-sm border-0 rounded-4 p-4 mb-2">
+                        <h5>Add New Book</h5>
+                        <div class="mb-2">
+                            <label class="form-label">Book Title</label>
+                            <input type="text" id="title" class="form-control mb-2" placeholder="Book Title">
+                            <span id="bookTitleError" class="text-danger"></span>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Author Name</label>
+                            <input type="text" id="author" class="form-control mb-2" placeholder="Author Name">
+                            <span id="authorNameError" class="text-danger"></span>
+                        </div>
+                        <div class="mb-2">
+                            <label class="form-label">Available Copies</label>
+                            <input type="number" id="copies" class="form-control mb-2" placeholder="Available Copies">
+                            <span id="availableCopiesError" class="text-danger"></span>
+                        </div>
+                        <button onclick="addBooks()" class="btn btn-success">Add Book</button>
+                    </div>
+                    <div class="card shadow-sm border-0 rounded-4 p-4 mb-2">
+                        <h5>Books List</h5>
+                        <table class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Author</th>
+                                    <th>Available</th>
+                                    <th>Borrowed</th>
+                                    <th>Borrow Count</th>
+                                </tr>
+                            </thead>
+                            <tbody id="booksTable">
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="card shadow-sm border-0 rounded-4 p-3 mb-2">
+                        <h5>Library Report</h5>
+                        <!-- <button onclick="showReport()" class="btn btn-success mb-2">Generate Report</button> -->
+                        <div id="report"></div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+
+    <script>
+        //task 2
+
+        'use strict';
+
+        let Books = []
+
+        function addBooks() {
+
+            let bookTitle = document.getElementById("title").value;
+            let AuthName = document.getElementById("author").value;
+            let AvCopies = Number(document.getElementById("copies").value);
+
+            if (bookTitle === "") {
+                alert("Book title cannot be empty");
+                return;
+            }
+
+            if (isNaN(AvCopies) || AvCopies <= 0) {
+                alert("Copies must be greater than 0");
+                return;
+            }
+
+            let existingBook = Books.find(book =>
+                book.Title.toLowerCase() === bookTitle.toLowerCase()
+            );
+
+            if (existingBook) {
+                existingBook.AvailableCopies += AvCopies;
+                alert("Copies updated");
+            } else {
+                Books.push({
+                    Title: bookTitle,
+                    Author: AuthName,
+                    AvailableCopies: AvCopies,
+                    BorrowedCopies: 0,
+                    BorrowCount: 0
+                });
+                alert("Book Added Successfully");
+            }
+
+            document.getElementById("title").value = "";
+            document.getElementById("author").value = "";
+            document.getElementById("copies").value = "";
+
+            displayBooks();
+            showReport();
+
+
+        }
+
+        function displayBooks() {
+
+            let table = document.getElementById("booksTable");
+            table.innerHTML = "";
+
+            Books.forEach(book => {
+
+                table.innerHTML += `
+                <tr>
+                    <td>${book.Title}</td>
+                    <td>${book.Author}</td>
+                    <td>${book.AvailableCopies}</td>
+                    <td>${book.BorrowedCopies}</td>
+                    <td>${book.BorrowCount}</td>
+                    <td>
+                        <button class="btn btn-warning btn-sm me-1" onclick="borrowBook('${book.Title}')">Borrow</button>
+                        <button class="btn btn-info btn-sm" onclick="returnBook('${book.Title}')">Return</button>
+                    </td>
+                </tr>`;
+            });
+        }
+
+        function borrowBook(Title) {
+
+            let book = Books.find(book => book.Title.toLowerCase() === Title.toLowerCase());
+
+            if (!book || book.AvailableCopies <= 0) {
+                alert("No available copies");
+                return;
+            }
+
+            book.AvailableCopies -= 1
+            book.BorrowedCopies += 1
+            book.BorrowCount += 1
+
+            displayBooks();
+            showReport();
+        }
+
+        function returnBook(Title) {
+
+            let book = Books.find(book => book.Title.toLowerCase() === Title.toLowerCase());
+            if (!book || book.BorrowedCopies <= 0) {
+                alert("No borrowed copies");
+                return;
+            }
+
+            book.AvailableCopies += 1
+            book.BorrowedCopies -= 1
+
+            displayBooks();
+            showReport();
+        }
+
+        function calculateTotalBooks() {
+            let TotalAvBooks = 0
+            let TotalBorBooks = 0
+
+            Books.forEach(book => {
+                TotalAvBooks += book.AvailableCopies
+                TotalBorBooks += book.BorrowedCopies
+            })
+
+            return { TotalAvBooks, TotalBorBooks }
+
+        }
+
+        function showReport() {
+
+            let total = calculateTotalBooks();
+
+            let status = total.TotalAvBooks > 5 
+            ? "Available"
+            : total.TotalAvBooks > 0
+            ? "Limited Stock"
+            : "Out of Stock";
+
+            Books.forEach(book => {
+
+            document.getElementById("report").innerHTML = `
+            <p>Total Available: ${total.TotalAvBooks}</p>
+            <p>Total Borrowed: ${total.TotalBorBooks}</p>
+            <p>Total Borrowed Count: ${book.BorrowCount}</p>
+            <p>Status: ${status}</p>`;
+            });
+        }
+
+
+        // let Books = []
+
+        // function addBooks() {
+        //     let bookTitle = prompt("Enter Book title")
+        //     if (bookTitle === "") {
+        //         alert("Book title Cannot be empty")
+        //         return
+        //     }
+        //     let AuthName = prompt("Enter Author Name")
+
+        //     let AvCopies = Number(prompt("Enter Number of copies"))
+        //     if (isNaN(AvCopies) || AvCopies <= 0) {
+        //         alert("Copies must be a number > 0")
+        //         return
+        //     }
+
+        //     let existingBook = Books.find(book => book.Title.toLowerCase() === bookTitle.toLowerCase())
+        //     if (existingBook) {
+        //         existingBook.AvailableCopies += AvCopies
+        //         alert("Book already exists. Available Copies number is updated")
+        //     } else {
+        //         Books.push({
+        //             Title: bookTitle,
+        //             Author: AuthName,
+        //             AvailableCopies: AvCopies,
+        //             BorrowedCopies: 0,
+        //             BorrowCount: 0
+        //         })
+        //         alert("Book Added Successfully")
+        //     }
+        //     console.log(JSON.parse(JSON.stringify(Books)));
+
+        // }
+
+        // function borrowBooks() {
+        //     let bookTitle = prompt("Enter Book title")
+        //     let book = Books.find(book => book.Title.toLowerCase() === bookTitle.toLowerCase())
+        //     if (!book) {
+        //         alert("Book not found")
+        //         return
+        //     }
+        //     console.log("Before borrowing:", book);
+        //     if (book.AvailableCopies <= 0) {
+        //         alert("No available copies")
+        //         return
+        //     }
+
+        //     book.AvailableCopies -= 1
+        //     book.BorrowedCopies += 1
+        //     book.BorrowCount += 1
+
+        //     console.log("After borrowing:", book);
+        //     alert("Book Borrowed Successfully")
+        //     console.log(JSON.parse(JSON.stringify(Books)));
+
+
+        // }
+        // function returnBooks() {
+        //     let bookTitle = prompt("Enter Book title")
+        //     let book = Books.find(book => book.Title.toLowerCase() === bookTitle.toLowerCase())
+        //     if (!book) {
+        //         alert("Book not found")
+        //         return
+        //     }
+        //     console.log("Before returning:", book);;
+
+        //     if (book.BorrowedCopies <= 0) {
+        //         alert("No borrowed copies to return!");
+        //         return;
+        //     }
+        //     book.AvailableCopies += 1
+        //     book.BorrowedCopies -= 1
+        //     console.log("After returning:", book);
+        //     alert("Book Returned Successfully")
+
+        //     console.log(JSON.parse(JSON.stringify(Books))); //3ashan changes tban, snapshot of the array not live reference
+        // }
+
+
+        // function calculateTotalBooks() {
+        //     let TotalAvBooks = 0
+        //     let TotalBorBooks = 0
+
+        //     Books.forEach(book => {
+        //         TotalAvBooks += book.AvailableCopies
+        //         TotalBorBooks += book.BorrowedCopies
+        //     })
+
+        //     return { TotalAvBooks, TotalBorBooks }
+
+        // }
+
+        // function showReport() {
+        //     let report = "Library Report:  "
+
+        //     Books.forEach(book => {
+
+        //         let status = ""
+        //         if (book.AvailableCopies > 2) { status = "Available" }
+        //         else if (book.AvailableCopies >= 1) { status = "Limited" }
+        //         else { status = "Out of stock" }
+
+        //         report += `Books: ${book.Title},
+        //     Author Name: ${book.Author},
+        //     Available Copies: ${book.AvailableCopies},
+        //     Borrowed Copies: ${book.BorrowedCopies},
+        //     Status: ${status}\n\n`
+
+        //     });
+
+        //     let total = calculateTotalBooks()
+        //     report += `Total Available Copies: ${total.TotalAvBooks},
+        // Total Borrowed Copies:: ${total.TotalBorBooks},`
+
+        //     console.log(report)
+
+        // }
+
+        // // while (true) {
+        //     let MainMenu = prompt("1 → Add New Book 2 → Borrow Book 3 → Return Book 4 → Show Library Report 5 → Exit")
+
+        //     switch (MainMenu) {
+        //         case ("1"): addBooks()
+        //             break
+
+        //         case ("2"): borrowBooks()
+        //             break
+
+        //         case ("3"): returnBooks()
+        //             break
+
+        //         case ("4"): showReport()
+        //             break
+        //     }
+        //     if (MainMenu == "5") { break; }
+
+        // }
+    </script>
+</body>
+
+</html>

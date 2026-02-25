@@ -1,0 +1,133 @@
+<html>
+<head></head>
+
+<body>
+
+
+
+    <script>
+        //task1
+
+        'use strict';
+
+        let Students = []
+
+        while (true) {
+
+            let studentName = prompt("what is your name?")
+            let studentAge = prompt("what is your age?")
+
+            let grades = []
+
+            while (true) {
+                let input = prompt("enter your grade")
+                if (input === "stop") {
+                    if (grades.length < 3) {
+                        alert("enter 3 grades")
+                        continue
+                    } else {
+                        break
+                    }
+                }
+                let grade = Number(input)
+                if (isNaN(grade)) {
+                    alert("grade must be a number")
+                    continue
+                }
+                if (grade < 0 || grade > 100) {
+                    alert("grade must be a number between 0 and 100")
+                    continue
+                }
+                grades.push(grade)
+            }
+            console.log(grades)
+            console.log("Total grades entered:" + grades.length)
+
+            // // console.log(student)
+            // // console.log(grades)
+
+            let sum = 0
+
+            for (let i = 0; i < grades.length; i++) {
+                sum += grades[i]
+            }
+
+            let highest = grades[0]
+            let lowest = grades[0]
+
+            for (let i = 1; i < grades.length; i++) {
+                if (grades[i] > highest) {
+                    highest = grades[i]
+
+                }
+                if (grades[i] < lowest) {
+                    lowest = grades[i]
+
+                }
+            }
+            console.log("The Highest grade:" + highest)
+            console.log("The lowest grade:" + lowest)
+
+            let average = sum / grades.length;
+            let status = (average >= 60) ? "passed" : "failed";
+
+            console.log("The Average is:" + average)
+            console.log("Status:" + status)
+
+            // // mmkn bardo nstkhdm math.max and math.min 
+            // let highest = Math.max(...grades)
+            // let lowest = Math.min(...grades)
+            // //the three dots 3ashan max w min function by accept numbers not array fa dol esmhon spread operators w by turn el array l arkam
+            // console.log("The Highest grade:" + highest)
+            // console.log("The lowest grade:" + lowest)
+
+            //grade classification mmkn n hard code it with nested ifs mn el avg w mmkn n3ml function
+
+            // if(average>=90){
+            //     console.log("Excellent")
+            // }else if(average>=80){
+            //     console.log("Very good")
+            // }else if(average>=70){
+            //     console.log("Good")
+            // }else if(average>=60){
+            //     console.log("pass")
+            // }else{console.log("Fail")}
+
+            function gradeClass(average) {
+                if (average >= 90) return "Excellant"
+                if (average >= 80) return "Very Good"
+                if (average >= 70) return "Good"
+                if (average >= 60) return "Pass"
+                return "Fail"
+            }
+            let classification = gradeClass(average)
+            console.log(`Your Classification is: ${classification}`)
+
+            let student = {
+                Name: studentName,
+                Age: studentAge,
+                Grade: grades,
+                Average: average,
+                Classification: classification
+            }
+
+            Students.push(student)
+
+            if (prompt("Do you want to enter another student?") !== "yes") {
+                break
+            }
+        }
+        for (let i = 0; i < Students.length; i++) {
+            let std = Students[i]
+            console.log(`Student Report:
+                    Name: ${std.Name}
+                    Age: ${std.Age}
+                    Grades: ${std.Grade}
+                    Average: ${std.Average}
+                    Classification: ${std.Classification}`);
+
+        }
+    </script>
+</body>
+
+</html>

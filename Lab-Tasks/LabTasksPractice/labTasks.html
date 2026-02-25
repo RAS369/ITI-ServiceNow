@@ -1,0 +1,368 @@
+<html>
+
+<head></head>
+
+<body>
+
+    <!-- <button> Show Weather</button> -->
+
+
+    <script>
+        'use strict';
+
+        // let name = prompt("what is your name?")
+        // console.log(name);
+        // alert(name);
+        // let age = prompt("what is your age?")
+        // console.log(age);
+        // alert(age);
+
+        // alert("Widget".startsWith("Wid"));
+        // alert("Widget".endsWith("get"));
+
+        // let arr=[]
+        // arr.push("habiba");
+        // arr.push("rana");
+        // arr.push("rawan");
+        // console.log(arr)
+
+        // arr.shift()
+        // console.log(arr)
+
+        // arr.unshift('ola','salma')
+        // console.log(arr)
+
+
+        // let student = {
+        //     name: "john",
+        //     grade: 2 ,
+        // }
+        // console.log(student)
+        // student.grade = 4
+        // console.log(student)
+
+        // delete student.grade
+        // console.log(student)
+
+        ////mini-task
+
+        // let name = prompt("what is the offical name")
+        // if (name === "emsca"){
+        //     console.log("right")
+
+        // }else{
+        //     console.log("wrong")
+        // }
+
+        ////mini-task
+
+        // let input = prompt("are you an admin?")
+        // if (input == "yes"){
+        //     let password = prompt("enter password")
+        //     if(password === "the master"){
+        //         console.log("welcome")
+        //     }else if(password === ""){
+        //         console.log("canceled")
+        //     }else{
+        //         console.log("get out")
+        //     }
+
+        // }else if(input==""){
+        //     console.log("canceled")
+        // }else{console.log("idk you")}
+
+
+
+
+//------------------------------------------------------------------------------------------------------------------------
+        ////task1
+
+        // let Students = []
+
+        // while (true) {
+
+        //     let studentName = prompt("what is your name?")
+        //     let studentAge = prompt("what is your age?")
+
+        //     let grades = []
+
+        //     while (true) {
+        //         let input = prompt("enter your grade")
+        //         if (input === "stop") {
+        //             if (grades.length < 3) {
+        //                 alert("enter 3 grades")
+        //                 continue
+        //             } else {
+        //                 break
+        //             }
+        //         }
+        //         let grade = Number(input)
+        //         if (isNaN(grade)) {
+        //             alert("grade must be a number")
+        //             continue
+        //         }
+        //         if (grade < 0 || grade > 100) {
+        //             alert("grade must be a number between 0 and 100")
+        //             continue
+        //         }
+        //         grades.push(grade)
+        //     }
+        //     console.log(grades)
+        //     console.log("Total grades entered:" + grades.length)
+
+        //     // // console.log(student)
+        //     // // console.log(grades)
+
+        //     let sum = 0
+
+        //     for (let i = 0; i < grades.length; i++) {
+        //         sum += grades[i]
+        //     }
+
+        //     let highest = grades[0]
+        //     let lowest = grades[0]
+
+        //     for (let i = 1; i < grades.length; i++) {
+        //         if (grades[i] > highest) {
+        //             highest = grades[i]
+
+        //         }
+        //         if (grades[i] < lowest) {
+        //             lowest = grades[i]
+
+        //         }
+        //     }
+        //     console.log("The Highest grade:" + highest)
+        //     console.log("The lowest grade:" + lowest)
+
+        //     let average = sum / grades.length;
+        //     let status = (average >= 60) ? "passed" : "failed";
+
+        //     console.log("The Average is:" + average)
+        //     console.log("Status:" + status)
+
+        //     // // mmkn bardo nstkhdm math.max and math.min 
+        //     // let highest = Math.max(...grades)
+        //     // let lowest = Math.min(...grades)
+        //     // //the three dots 3ashan max w min function by accept numbers not array fa dol esmhon spread operators w by turn el array l arkam
+        //     // console.log("The Highest grade:" + highest)
+        //     // console.log("The lowest grade:" + lowest)
+
+        //     //grade classification mmkn n hard code it with nested ifs mn el avg w mmkn n3ml function
+
+        //     // if(average>=90){
+        //     //     console.log("Excellent")
+        //     // }else if(average>=80){
+        //     //     console.log("Very good")
+        //     // }else if(average>=70){
+        //     //     console.log("Good")
+        //     // }else if(average>=60){
+        //     //     console.log("pass")
+        //     // }else{console.log("Fail")}
+
+        //     function gradeClass(average) {
+        //         if (average >= 90) return "Excellant"
+        //         if (average >= 80) return "Very Good"
+        //         if (average >= 70) return "Good"
+        //         if (average >= 60) return "Pass"
+        //         return "Fail"
+        //     }
+        //     let classification = gradeClass(average)
+        //     console.log(`Your Classification is: ${classification}`)
+
+        //     let student = {
+        //         Name: studentName,
+        //         Age: studentAge,
+        //         Grade: grades,
+        //         Average: average,
+        //         Classification: classification
+        //     }
+
+        //     Students.push(student)
+
+        //     if (prompt("Do you want to enter another student?") !== "yes") {
+        //         break
+        //     }
+        // }
+        // for(let i=0; i<Students.length; i++){
+        //         let std=Students[i]
+        //         console.log(`Student Report:
+        //         Name: ${std.Name}
+        //         Age: ${std.Age}
+        //         Grades: ${std.Grade}
+        //         Average: ${std.Average}
+        //         Classification: ${std.Classification}`);
+
+        // }
+           
+//-----------------------------------------------------------------------------------------------------------------
+            
+    // //task 2
+
+    // let Books=[]
+
+    // function addBooks(){
+    //     let bookTitle=prompt("Enter Book title")
+    //     if(bookTitle===""){
+    //         alert("Book title Cannot be empty")
+    //         return
+    //     }
+    //     let AuthName=prompt("Enter Author Name")
+
+    //     let AvCopies= Number(prompt("Enter Number of copies"))
+    //     if(isNaN(AvCopies) || AvCopies<=0){
+    //         alert("Copies must be a number > 0")
+    //         return
+    //     }
+    
+    //     let existingBook = Books.find(book=>book.Title.toLowerCase()===bookTitle.toLowerCase())
+    //     if(existingBook){
+    //         existingBook.AvailableCopies +=AvCopies
+    //         alert("Book already exists. Available Copies number is updated")
+    //     }else{
+    //         Books.push({Title: bookTitle,
+    //         Author:AuthName,
+    //         AvailableCopies: AvCopies,
+    //         BorrowedCopies: 0,
+    //         BorrowCount: 0})
+    //         alert("Book Added Successfully")
+    //     }
+    //     console.log(JSON.parse(JSON.stringify(Books)));
+
+    // }
+   
+    // function borrowBooks(){
+    //     let bookTitle=prompt("Enter Book title")
+    //     let book = Books.find(book=>book.Title.toLowerCase()===bookTitle.toLowerCase())
+    //     if(!book){
+    //         alert("Book not found")
+    //         return
+    //     }
+    //     console.log("Before borrowing:", book);
+    //     if(book.AvailableCopies<=0){
+    //         alert("No available copies")
+    //         return
+    //     }
+        
+    //     book.AvailableCopies -=1
+    //     book.BorrowedCopies+=1
+    //     book.BorrowCount +=1
+
+    //     console.log("After borrowing:", book);
+    //     alert("Book Borrowed Successfully")
+    //     console.log(JSON.parse(JSON.stringify(Books)));
+
+
+    // }
+    // function returnBooks(){
+    //     let bookTitle=prompt("Enter Book title")
+    //     let book = Books.find(book=>book.Title.toLowerCase()===bookTitle.toLowerCase())
+    //     if(!book){
+    //         alert("Book not found")
+    //         return
+    //     }
+    //     console.log("Before returning:", book);;
+
+    //     if (book.BorrowedCopies<= 0) {
+    //         alert("No borrowed copies to return!");
+    //         return;
+    //     }
+    //     book.AvailableCopies +=1
+    //     book.BorrowedCopies -=1
+    //     console.log("After returning:", book);
+    //     alert("Book Returned Successfully")
+
+    //     console.log(JSON.parse(JSON.stringify(Books))); //3ashan changes tban, snapshot of the array not live reference 
+    // }
+    
+    
+    // function calculateTotalBooks(){
+    //     let TotalAvBooks=0
+    //     let TotalBorBooks=0
+
+    //     Books.forEach(book=>{
+    //         TotalAvBooks +=book.AvailableCopies
+    //         TotalBorBooks +=book.BorrowedCopies
+    //     })
+
+    //     return {TotalAvBooks, TotalBorBooks}
+
+    // }
+
+    // function showReport(){
+    //     let report= "Library Report:  "
+
+    //     Books.forEach(book => { 
+            
+    //         let status=""
+    //         if(book.AvailableCopies>2){status="Available"}
+    //         else if(book.AvailableCopies>=1){status="Limited"}
+    //         else{status="Out of stock"}
+
+    //         report+= `Books: ${book.Title}, 
+    //         Author Name: ${book.Author},
+    //         Available Copies: ${book.AvailableCopies},
+    //         Borrowed Copies: ${book.BorrowedCopies},
+    //         Status: ${status}\n\n`
+
+    //     });
+        
+    //     let total=calculateTotalBooks()
+    //     report+=`Total Available Copies: ${total.TotalAvBooks},
+    //     Total Borrowed Copies:: ${total.TotalBorBooks},`
+
+    //     console.log(report)
+
+    // }
+
+    // while(true){
+    //     let MainMenu = prompt("1 → Add New Book 2 → Borrow Book 3 → Return Book 4 → Show Library Report 5 → Exit")
+
+    //     switch(MainMenu){
+    //         case("1"):addBooks()
+    //         break
+
+    //         case("2"):borrowBooks()
+    //         break 
+
+    //         case("3"):returnBooks()
+    //         break
+
+    //         case("4"):showReport()
+    //         break
+    //     }
+    //     if(MainMenu == "5"){break;}
+
+    // }
+
+
+    // function weather(city){
+    //     return new Promise((resolve, reject)=>{
+    //         setTimeout(()=>{
+    //             if(city==="paris"){
+    //                 resolve("sucess");
+    //             }
+    //             else{
+    //                 reject("error");
+    //             }
+    //         },2000);
+
+    //     });
+    // }
+    
+    // async function showWeather(){
+    //     try{
+    //         const result= await login("admin")
+    //         console.log(result)
+    //     }
+    //     catch(error){
+    //         console.log(error)
+    //     }
+    // }
+
+    // showWeather();
+    
+    </script>
+</body>
+
+</html>
