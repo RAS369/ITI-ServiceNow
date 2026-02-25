@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<j:jelly xmlns:j="jelly:core">
+<!-- <j:set var="words" value="welcoome, to , jelly, world"></j:set>
+<j:forEach var="jvar_msg" items="${words.split(',')}">
+<p>${jvar_msg}</p>
+</j:forEach>
+<h1>Hello Jelly Script </h1>
+<j:set var="age" value="19"></j:set>
+<j:if test="${age lt 18}">
+<p>less than 18</p>
+</j:if>
+<j:if test="${age ge 18}">
+<p>greater than 18</p>
+</j:if> -->
+
+<!-- <j:set var="yourName" value="rana"/> -->
+<!-- <j:choose>
+    <j:when test="${yourName eq 'test'}">
+        <p>welcome test one</p>
+    </j:when>
+    <j:when test="${yourName eq 'test two'}">
+        <p>welcome test two</p>
+    </j:when>
+    <j:when test="${yourName eq 'test three'}">
+        <p>welcome test three</p>
+    </j:when>
+    <j:otherwise>
+        <p>welcome ${yourName}</p>
+    </j:otherwise>
+</j:choose> -->
+
+ <!-- <j:switch on="$yourName">
+        <j:case value="habiba">
+            <p>welcome, habiba</p>
+        </j:case>
+        <j:case value="rana">
+            <p>welcome, rana</p>
+        </j:case>
+        <j:case value="habiba N">
+            <p>welcome, habiba N</p>
+        </j:case>
+        <j:default>
+            <p>welcome, ${yourName}</p>
+        </j:default>
+    </j:switch> -->
+
+    <!-- <j:forEach var="index" begin="0" end="20" step="2">
+        <P>${index}</P>
+    </j:forEach> -->
+
+    <!-- <j:set var="name" value="habiba"/>
+    <j:set var="age" value="20"/>
+    <j:if test="${age ge 18}">
+        <j:expr value="hello ${name} you are ${20} years old"></j:expr>
+    </j:if> -->
+
+
+    <!-- <j:set var="names" value="['habiba', 'haboba', 'rana']"/>
+    <j:forEach var="currentName" items="${names}">
+        Name:${currentName}<br></br>
+    </j:forEach> -->
+
+    <!-- <j:new className="java.util.ArrayList" var="names"/>
+    <j:invoke on="${names}" method="add">
+        <j:arg value="habiba"/>
+    </j:invoke>
+    <j:invoke on="${names}" method="add">
+        <j:arg value="haboba"/>
+    </j:invoke>
+    <j:invoke on="${names}" method="add">
+        <j:arg value="rana"/>
+    </j:invoke>
+    <j:forEach var="currentName" items="${names}">
+        Name:${currentName}<br></br>
+    </j:forEach> -->
+
+    <!-- <j:new className="java.util.Date" var="now"/>
+    current date/time ${now} <br/>
+    <j:invoke on="${now}" method="getTime" var='timestamp'/>
+    timestamp: ${timestamp}<br/>
+    <j:new className="java.text.SimpleDateFormat" var="formatDate">
+    <j:arg value='MM/dd/yyyy'/>
+    </j:new>
+    <j:invoke on="${formatDate}" method="format" var="formatDate2">
+    <j:arg value="${now}"/>
+    </j:invoke>
+    <p> formatDate: ${formatDate2}</p> -->
+
+    <!-- <j:new className="java.lang.StringBuilder" var="builder" />
+    <j:invoke on="${builder}" method="append">
+    <j:arg value="hello"></j:arg>
+    </j:invoke>
+
+    <j:invoke on="${builder}" method="append">
+    <j:arg value="hello"></j:arg>
+    </j:invoke>
+
+    message:${builder.toString()}
+
+    ${builder.length()}
+    ${builder}
+    ${builder.reverse()}
+
+    <j:invokeStatic className="java.lang.Math" var="roundNum" method="round">
+        <j:arg value="10.543" type="float"></j:arg>
+    </j:invokeStatic> -->
+
+
+
+    <j:new className="java.util.HashMap" var="user"/>
+    <j:invoke on="${user}" method="put">
+        <j:arg value="name"></j:arg>
+        <j:arg value="your name"></j:arg>
+    </j:invoke>
+    ${user.put('age','40')}
+    ${user.put('city', 'rana')}
+    <p>age: ${user.get('age')}</p>
+
+    <j:invoke on="${user}" var="entries" method="entrySet"></j:invoke>
+    <j:forEach var="entry" items="${entries}">
+    <j:invoke on="${entry}" method="getKey" var="key"></j:invoke>
+    <j:invoke on="${entry}" method="getValue" var="value"></j:invoke>
+    ${key}:${value}
+    </j:forEach>
+
+
+
+</j:jelly>

@@ -1,0 +1,28 @@
+<html>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+<body>
+    <!-- <div ng-app="">
+            <p>hello</p>
+
+        </div>
+
+        <p></p> -->
+    <div ng-app="myApp" ng-controller="myCtrl">
+        firstname: <input type="text" ng-model="firstname">
+        <br>
+        {{firstname}}
+
+    </div>
+    <script>
+        var app = angular.module("myApp", []);
+        app.controller("myCtrl", function ($scope) {
+            $scope.firstname = "test";
+
+        });
+
+
+    </script>
+</body>
+
+</html>
